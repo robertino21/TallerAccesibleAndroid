@@ -276,6 +276,21 @@ object Render {
         return Bitmap.createScaledBitmap(recorte, tam, tam, true)
     }
 
+    /** Foto completa en el cuadrado: escala con el menor factor, centrada
+     *  sobre blanco. Nunca recorta; puede ampliar fotos chicas. */
+    fun cuadradoCompleto(src: Bitmap, tam: Int): Bitmap {
+        val out = Bitmap.createBitmap(tam, tam, Bitmap.Config.ARGB_8888)
+        val c = Canvas(out)
+        c.drawColor(Color.WHITE)
+        val esc = min(tam / src.width.toFloat(), tam / src.height.toFloat())
+        val w = src.width * esc
+        val h = src.height * esc
+        val x = (tam - w) / 2f
+        val y = (tam - h) / 2f
+        c.drawBitmap(src, null, RectF(x, y, x + w, y + h), Paint(Paint.FILTER_BITMAP_FLAG))
+        return out
+    }
+
     /** Equivale a thumbnail() de Pillow: solo reduce, nunca amplía; centra sobre blanco. */
     fun proporcion(src: Bitmap, tam: Int): Bitmap {
         val out = Bitmap.createBitmap(tam, tam, Bitmap.Config.ARGB_8888)

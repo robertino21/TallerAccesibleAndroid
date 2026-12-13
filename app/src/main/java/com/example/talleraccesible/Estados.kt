@@ -884,6 +884,7 @@ class CollageState {
     val imagenes = mutableStateListOf<Uri>()
     val nombres = mutableStateListOf<String>()
     var tipo by mutableStateOf(TIPOS_COLLAGE[0])
+    var modo by mutableStateOf(MODOS_COLLAGE[0])
     var resultado by mutableStateOf<Resultado?>(null)
     var ocupado by mutableStateOf(false)
 
@@ -905,10 +906,13 @@ class CollageState {
         if (ocupado) return
         val lista = imagenes.toList()
         val t = tipo
+        val m = modo
         env.ejecutar({ ocupado = it }, "Error al crear el collage") {
             val r = withContext(Dispatchers.Default) {
                 val cuadrados = lista.map { uri ->
-                    Render.cuadradoCentro(Imagenes.cargar(env.app, uri).bitmap, 600)
+                    val bmp = Imagenes.cargar(env.app, uri).bitmap
+                    if (m == MODOS_COLLAGE[0]) Render.cuadradoCompleto(bmp, 600)
+                    else Render.cuadradoCentro(bmp, 600)
                 }
                 val out = Render.collage(cuadrados, t)
                 val uriOut = Almacen.guardarTemporal(env.app, out, false)
@@ -920,7 +924,7 @@ class CollageState {
     }
 
     fun limpiar() {
-        imagenes.clear(); nombres.clear(); tipo = TIPOS_COLLAGE[0]
+        imagenes.clear(); nombres.clear(); tipo = TIPOS_COLLAGE[0]; modo = MODOS_COLLAGE[0]
         resultado = null
     }
 }

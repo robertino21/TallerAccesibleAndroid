@@ -335,6 +335,7 @@ private fun SeccionCollage(vm: AppViewModel) {
                 }
             }
             CampoLista("Tipo", TIPOS_COLLAGE, c.tipo, { c.tipo = it })
+            CampoLista("Modo de foto", MODOS_COLLAGE, c.modo, { c.modo = it })
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Button(
                     onClick = { c.generar(env) },

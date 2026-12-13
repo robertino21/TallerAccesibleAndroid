@@ -51,6 +51,7 @@ val POSICIONES = listOf("Arriba", "Centro", "Abajo", "Personalizada %")
 val FONDOS = listOf("Color sólido", "Degradado vertical", "Degradado horizontal", "Imagen")
 val MODOS_NORMALIZAR = listOf("Cuadrado 1080", "Cuadrado 800", "Proporción 1080")
 val TIPOS_COLLAGE = listOf("Cuadrícula", "Horizontal", "Vertical")
+val MODOS_COLLAGE = listOf("Foto completa (ajustar)", "Rellenar (recortar)")
 
 data class EstiloUi(
     val fuente: String = FUENTE_DEF,
