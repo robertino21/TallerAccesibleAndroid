@@ -862,8 +862,8 @@ class NormalizarState {
             val r = withContext(Dispatchers.Default) {
                 val bmp = Imagenes.cargar(env.app, uri).bitmap
                 val out = when (m) {
-                    "Cuadrado 1080" -> Render.cuadradoCentro(bmp, 1080)
-                    "Cuadrado 800" -> Render.cuadradoCentro(bmp, 800)
+                    "Cuadrado 1080 (recorta)" -> Render.cuadradoCentro(bmp, 1080)
+                    "Cuadrado 800 (recorta)" -> Render.cuadradoCentro(bmp, 800)
                     else -> Render.proporcion(bmp, 1080)
                 }
                 val uriOut = Almacen.guardarTemporal(env.app, out, false)

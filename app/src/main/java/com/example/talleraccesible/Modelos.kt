@@ -49,7 +49,7 @@ val ALINEACIONES = listOf("Izquierda", "Centro", "Derecha")
 val ALINEACIONES_SIN = listOf(SIN) + ALINEACIONES
 val POSICIONES = listOf("Arriba", "Centro", "Abajo", "Personalizada %")
 val FONDOS = listOf("Color sólido", "Degradado vertical", "Degradado horizontal", "Imagen")
-val MODOS_NORMALIZAR = listOf("Cuadrado 1080", "Cuadrado 800", "Proporción 1080")
+val MODOS_NORMALIZAR = listOf("Foto completa 1080 (sin recorte)", "Cuadrado 1080 (recorta)", "Cuadrado 800 (recorta)")
 val TIPOS_COLLAGE = listOf("Cuadrícula", "Horizontal", "Vertical")
 val MODOS_COLLAGE = listOf("Foto completa (ajustar)", "Rellenar (recortar)")
 
